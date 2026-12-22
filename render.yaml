@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: siddhesh-library-loans
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: library-loans-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: library-loans-db
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: library-loans-db
+          property: database
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: library-loans-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: library-loans-db
+          property: password
+
+databases:
+  - name: library-loans-db
+    plan: free
+    region: frankfurt
+    databaseName: library_loans
+    user: library
+    ipAllowList: []
