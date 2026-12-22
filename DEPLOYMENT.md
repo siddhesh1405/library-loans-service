@@ -20,4 +20,6 @@ Use this repository root as the build context. Set the database variables in REA
 
 ## Verification status
 
-A live URL will be added only after the actual deployment and API checks pass. Local and GitHub integration tests already verify the implementation separately.
+Live API: https://siddhesh-library-loans-2gad.onrender.com
+
+Verified on 22 December 2026. Render deployment `dep-dclced7q4vms738vtkf0` is live, running source commit `bc35a8c`. Neon contains all 12,000 seeded loans and both required indexes. Public tests covered ordering, pagination, borrow/conflict/return/re-lend, eight concurrent borrowers and input errors. See [full verification](docs/live-verification.md). Local and GitHub integration tests also verify the implementation separately.

@@ -2,6 +2,10 @@
 
 Java 17, Spring Boot 4.2.0 and PostgreSQL. Model titles, physical copies, members and loan history; list each member's current books and prevent double lending in the database.
 
+**Live API:** https://siddhesh-library-loans-2gad.onrender.com
+
+**Example current loans:** [https://siddhesh-library-loans-2gad.onrender.com/api/v1/members/42/loans/current](https://siddhesh-library-loans-2gad.onrender.com/api/v1/members/42/loans/current)
+
 ## Quick start
 
 Prerequisites: JDK 17, Maven 3.9 (local verification: 3.9.16), PostgreSQL 17 or Docker Compose v2, and curl. The integration suite uses an isolated PostgreSQL 14.19 binary and requires neither Docker nor a pre-existing database.
@@ -231,7 +235,7 @@ The service needs a reachable database to start. Supply secrets in your shell or
 
 ## Deployment and limits
 
-The Dockerfile builds the JAR, then runs Java as a non-root user. `render.yaml` provisions only this application; connect a dedicated Neon Free database using secret environment variables. It never references the short-link service or its database. See [DEPLOYMENT.md](DEPLOYMENT.md). No live API URL is claimed until it has been deployed and checked.
+The Dockerfile builds the JAR, then runs Java as a non-root user. `render.yaml` provisions only this application; connect a dedicated Neon Free database using secret environment variables. It never references the short-link service or its database. See [DEPLOYMENT.md](DEPLOYMENT.md). The live API was deployed and verified on 22 December 2026; see [live verification](docs/live-verification.md) for functional checks and public-network timing conditions.
 
 This is a small demo with no authentication, user creation, book management, renewal, reservation or fines. Anyone able to reach it can inspect demo loans and borrow/return copies. Do not put real personal data in it. The seed includes fictional names and deliberately overdue active loans. Offset pagination can shift under concurrent inserts; deep offsets cost more work. For a larger workload use keyset pagination, measure distribution/skew and load, add authorisation and abuse controls, introduce versioned migrations, and configure database backups.
 
