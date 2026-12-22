@@ -231,7 +231,7 @@ The service needs a reachable database to start. Supply secrets in your shell or
 
 ## Deployment and limits
 
-The Dockerfile builds the JAR, then runs Java as a non-root user. `render.yaml` provisions this application and its own database; it never references the short-link service or its database. See [DEPLOYMENT.md](DEPLOYMENT.md). No live API URL is claimed until it has been deployed and checked.
+The Dockerfile builds the JAR, then runs Java as a non-root user. `render.yaml` provisions only this application; connect a dedicated Neon Free database using secret environment variables. It never references the short-link service or its database. See [DEPLOYMENT.md](DEPLOYMENT.md). No live API URL is claimed until it has been deployed and checked.
 
 This is a small demo with no authentication, user creation, book management, renewal, reservation or fines. Anyone able to reach it can inspect demo loans and borrow/return copies. Do not put real personal data in it. The seed includes fictional names and deliberately overdue active loans. Offset pagination can shift under concurrent inserts; deep offsets cost more work. For a larger workload use keyset pagination, measure distribution/skew and load, add authorisation and abuse controls, introduce versioned migrations, and configure database backups.
 
